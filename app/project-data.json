@@ -1,0 +1,70 @@
+{
+  "lastUpdated": "2026-12-04",
+  "projects": [
+    {
+      "id": "pulse-api",
+      "name": "Pulse API",
+      "owner": "Mona",
+      "status": "on-track",
+      "priority": "high",
+      "recentActivity": "Merged pagination PR and closed 3 issues",
+      "summary": "The REST API that powers the dashboard and team integrations.",
+      "progress": 72,
+      "lastUpdated": "2026-12-02"
+    },
+    {
+      "id": "design-system-refresh",
+      "name": "Design System Refresh",
+      "owner": "Hubot",
+      "status": "at-risk",
+      "priority": "medium",
+      "recentActivity": "Contrast audit found 4 tokens below 4.5:1",
+      "summary": "Updating shared colour tokens and components for accessibility.",
+      "progress": 45,
+      "lastUpdated": "2026-12-03"
+    },
+    {
+      "id": "mobile-onboarding",
+      "name": "Mobile Onboarding",
+      "owner": "Octocat",
+      "status": "blocked",
+      "priority": "high",
+      "recentActivity": "Waiting on legal review of the new consent screen",
+      "summary": "A guided first-run experience for the mobile app.",
+      "progress": 30,
+      "lastUpdated": "2026-11-28"
+    },
+    {
+      "id": "docs-site-migration",
+      "name": "Docs Site Migration",
+      "owner": "Docs Guild",
+      "status": "completed",
+      "priority": "low",
+      "recentActivity": "Redirects verified and the old site archived",
+      "summary": "Moved the contributor docs to the new static site generator.",
+      "progress": 100,
+      "lastUpdated": "2026-11-20"
+    },
+    {
+      "id": "observability-and-incident-response-platform-modernization",
+      "name": "Observability and Incident Response Platform Modernization Initiative for Distributed Services",
+      "owner": "Platform Reliability Engineering Working Group (Mona, Hubot, Octocat)",
+      "status": "on-track",
+      "priority": "medium",
+      "recentActivity": "Rolled out structured logging to the remaining eleven services, replaced legacy alert rules with SLO-based burn-rate alerts, and documented the new on-call escalation runbook at https://example.com/runbooks/incident-response-escalation-policy-v2",
+      "summary": "A long-running effort to unify metrics, logs and traces across every service so on-call engineers can find the root cause of an incident quickly without switching between several different tools and dashboards.",
+      "progress": 58,
+      "lastUpdated": "2026-12-01"
+    },
+    {
+      "id": "community-contributor-guide",
+      "name": "Community Contributor Guide",
+      "owner": "Mona",
+      "status": "at-risk",
+      "priority": "low",
+      "recentActivity": "Draft shared for feedback; reviewers still needed",
+      "summary": "A friendly guide that helps first-time contributors open their first pull request.",
+      "progress": 20
+    }
+  ]
+}

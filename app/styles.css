@@ -1,0 +1,769 @@
+/* ==========================================================================
+   Mona's Project Pulse — dashboard styles
+   Styled against the shared contract in docs/project-pulse-plan.md.
+   No external fonts or CDNs. All colours are CSS custom properties.
+   Contrast targets: text and badge labels ≥ 4.5:1, UI accents ≥ 3:1.
+   ========================================================================== */
+
+/* ---------- Design tokens (light theme) ---------- */
+:root {
+  color-scheme: light dark;
+
+  /* Surfaces & text */
+  --color-bg: #f3f5f9;
+  --color-bg-accent: #e8edf7;
+  --color-surface: #ffffff;
+  --color-surface-raised: #f6f8fa;
+  --color-border: #d0d7de;
+  --color-text: #1b1f24;          /* 15.8:1 on white */
+  --color-text-muted: #57606a;    /* 6.2:1 on white, 5.6:1 on --color-bg */
+  --color-heading: #0b1f44;
+  --color-brand: #0550ae;         /* 7.4:1 on white */
+  --color-focus: #0969da;
+
+  /* Status: text / background / solid accent (accent used for bars & borders) */
+  --status-on-track-fg: #116329;   /* 6.9:1 on bg below */
+  --status-on-track-bg: #dafbe1;
+  --status-on-track-accent: #1a7f37;
+
+  --status-at-risk-fg: #6c4400;    /* 7.3:1 on bg below */
+  --status-at-risk-bg: #fff4c2;
+  --status-at-risk-accent: #9a6700;
+
+  --status-blocked-fg: #a40e26;    /* 7.0:1 on bg below */
+  --status-blocked-bg: #ffebe9;
+  --status-blocked-accent: #cf222e;
+
+  --status-completed-fg: #5a32a3;  /* 7.6:1 on bg below */
+  --status-completed-bg: #f3eaff;
+  --status-completed-accent: #8250df;
+
+  --status-unknown-fg: #424a53;    /* 8.0:1 on bg below */
+  --status-unknown-bg: #eaeef2;
+  --status-unknown-accent: #6e7781;
+
+  /* Priority: text colour + card accent (outlined badge on white surface) */
+  --priority-high: #a40e26;        /* 7.6:1 on white */
+  --priority-medium: #7d4e00;      /* 7.0:1 on white */
+  --priority-low: #0550ae;         /* 7.4:1 on white */
+  --priority-unknown: #57606a;     /* 6.2:1 on white */
+
+  /* Progress track */
+  --progress-track: #e1e6ec;
+
+  /* Shape, depth, spacing */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.08);
+  --shadow-md: 0 2px 4px rgba(15, 23, 42, 0.06), 0 8px 20px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 4px 8px rgba(15, 23, 42, 0.08), 0 16px 32px rgba(15, 23, 42, 0.12);
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
+    Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+  --transition: 160ms ease-out;
+}
+
+/* ---------- Design tokens (dark theme) ---------- */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: #0d1117;
+    --color-bg-accent: #111a2b;
+    --color-surface: #161b22;
+    --color-surface-raised: #1c2330;
+    --color-border: #30363d;
+    --color-text: #e6edf3;          /* 14.6:1 on surface */
+    --color-text-muted: #9ea7b3;    /* 6.6:1 on surface */
+    --color-heading: #f0f6fc;
+    --color-brand: #79c0ff;
+    --color-focus: #58a6ff;
+
+    --status-on-track-fg: #7ee787;
+    --status-on-track-bg: #0f2e1a;
+    --status-on-track-accent: #3fb950;
+
+    --status-at-risk-fg: #e3b341;
+    --status-at-risk-bg: #2e2405;
+    --status-at-risk-accent: #d29922;
+
+    --status-blocked-fg: #ffa198;
+    --status-blocked-bg: #3a1218;
+    --status-blocked-accent: #f85149;
+
+    --status-completed-fg: #d2a8ff;
+    --status-completed-bg: #271a45;
+    --status-completed-accent: #a371f7;
+
+    --status-unknown-fg: #c9d1d9;
+    --status-unknown-bg: #262c36;
+    --status-unknown-accent: #8b949e;
+
+    --priority-high: #ff8182;
+    --priority-medium: #e3b341;
+    --priority-low: #79c0ff;
+    --priority-unknown: #9ea7b3;
+
+    --progress-track: #2b323c;
+
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+    --shadow-md: 0 2px 4px rgba(0, 0, 0, 0.35), 0 8px 20px rgba(0, 0, 0, 0.35);
+    --shadow-lg: 0 4px 8px rgba(0, 0, 0, 0.4), 0 16px 32px rgba(0, 0, 0, 0.45);
+  }
+}
+
+/* ---------- Base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Ensure the hidden attribute always wins over component display rules. */
+[hidden] {
+  display: none !important;
+}
+
+html {
+  font-size: 100%; /* respects the user's browser setting (16px default) */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--color-text);
+  background:
+    radial-gradient(1200px 400px at 10% -10%, var(--color-bg-accent), transparent 70%),
+    var(--color-bg);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+p,
+ul,
+dl,
+dd {
+  margin: 0;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}
+
+/* ---------- Dashboard shell ---------- */
+.dashboard {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--space-6) var(--space-5) var(--space-7);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.dashboard__header {
+  display: grid;
+  gap: var(--space-2);
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.dashboard__title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: clamp(1.75rem, 1.3rem + 2vw, 2.5rem);
+  line-height: 1.15;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--color-heading);
+  overflow-wrap: anywhere;
+}
+
+/* Decorative "pulse" mark beside the title (no text, ignored by AT). */
+.dashboard__title::before {
+  content: "";
+  flex: none;
+  width: 0.7em;
+  height: 0.7em;
+  border-radius: 50%;
+  background: var(--color-brand);
+  box-shadow: 0 0 0 0.18em color-mix(in srgb, var(--color-brand) 25%, transparent);
+}
+
+.dashboard__subtitle {
+  max-width: 65ch;
+  font-size: 1.0625rem;
+  color: var(--color-text-muted);
+  overflow-wrap: anywhere;
+}
+
+.dashboard__updated {
+  font-size: 0.9375rem;
+  color: var(--color-text-muted);
+}
+
+.dashboard__updated time {
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+/* ---------- Status summary strip ---------- */
+.dashboard__summary {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  padding: var(--space-4);
+}
+
+.summary-list {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: var(--space-3);
+}
+
+.summary-stat {
+  --stat-fg: var(--status-unknown-fg);
+  --stat-bg: var(--status-unknown-bg);
+  --stat-accent: var(--status-unknown-accent);
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--stat-bg);
+  border-left: 5px solid var(--stat-accent);
+  color: var(--stat-fg);
+  min-width: 0;
+}
+
+.summary-stat[data-status="on-track"] {
+  --stat-fg: var(--status-on-track-fg);
+  --stat-bg: var(--status-on-track-bg);
+  --stat-accent: var(--status-on-track-accent);
+}
+.summary-stat[data-status="at-risk"] {
+  --stat-fg: var(--status-at-risk-fg);
+  --stat-bg: var(--status-at-risk-bg);
+  --stat-accent: var(--status-at-risk-accent);
+}
+.summary-stat[data-status="blocked"] {
+  --stat-fg: var(--status-blocked-fg);
+  --stat-bg: var(--status-blocked-bg);
+  --stat-accent: var(--status-blocked-accent);
+}
+.summary-stat[data-status="completed"] {
+  --stat-fg: var(--status-completed-fg);
+  --stat-bg: var(--status-completed-bg);
+  --stat-accent: var(--status-completed-accent);
+}
+.summary-stat[data-status="unknown"] {
+  --stat-fg: var(--status-unknown-fg);
+  --stat-bg: var(--status-unknown-bg);
+  --stat-accent: var(--status-unknown-accent);
+}
+
+.summary-stat__count {
+  font-size: 1.75rem;
+  font-weight: 800;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.summary-stat__label {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- State message (loading / error / empty) ---------- */
+.dashboard__message {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-5);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text);
+  box-shadow: var(--shadow-sm);
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.dashboard__message[data-state="loading"] {
+  color: var(--color-text-muted);
+}
+
+/* Spinner for loading — decorative only. */
+.dashboard__message[data-state="loading"]::before {
+  content: "";
+  flex: none;
+  width: 1.1rem;
+  height: 1.1rem;
+  border-radius: 50%;
+  border: 3px solid var(--progress-track);
+  border-top-color: var(--color-brand);
+  animation: pulse-spin 0.9s linear infinite;
+}
+
+.dashboard__message[data-state="error"] {
+  background: var(--status-blocked-bg);
+  border-color: var(--status-blocked-accent);
+  border-left-width: 6px;
+  color: var(--status-blocked-fg);
+}
+
+.dashboard__message[data-state="error"]::before {
+  content: "!";
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  background: var(--status-blocked-accent);
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 0.9rem;
+}
+
+.dashboard__message[data-state="empty"] {
+  justify-content: center;
+  padding: var(--space-6) var(--space-5);
+  border-style: dashed;
+  border-width: 2px;
+  background: var(--color-surface-raised);
+  color: var(--color-text-muted);
+  box-shadow: none;
+  text-align: center;
+}
+
+.dashboard__message[data-state="ready"] {
+  display: none;
+}
+
+@keyframes pulse-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---------- Project grid ---------- */
+.project-grid {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--space-5);
+}
+
+.project-grid__item {
+  display: flex;
+  min-width: 0;
+}
+
+/* ---------- Project card ---------- */
+.project-card {
+  --card-accent: var(--priority-unknown);
+  --progress-color: var(--status-unknown-accent);
+
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-5);
+  padding-left: calc(var(--space-5) + 2px);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-left: 6px solid var(--card-accent);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  overflow-wrap: anywhere;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.project-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+.project-card:focus-within {
+  box-shadow: var(--shadow-lg), 0 0 0 3px var(--color-focus);
+}
+
+/* Priority accent (left border). Badge text still carries the meaning. */
+.project-card[data-priority="high"] {
+  --card-accent: var(--status-blocked-accent);
+}
+.project-card[data-priority="medium"] {
+  --card-accent: var(--status-at-risk-accent);
+}
+.project-card[data-priority="low"] {
+  --card-accent: var(--priority-low);
+}
+.project-card[data-priority="unknown"] {
+  --card-accent: var(--priority-unknown);
+  border-left-style: dashed;
+}
+
+/* Status drives the progress bar colour. */
+.project-card[data-status="on-track"] {
+  --progress-color: var(--status-on-track-accent);
+}
+.project-card[data-status="at-risk"] {
+  --progress-color: var(--status-at-risk-accent);
+}
+.project-card[data-status="blocked"] {
+  --progress-color: var(--status-blocked-accent);
+}
+.project-card[data-status="completed"] {
+  --progress-color: var(--status-completed-accent);
+}
+.project-card[data-status="unknown"] {
+  --progress-color: var(--status-unknown-accent);
+}
+
+.project-card__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-3);
+}
+
+.project-card__name {
+  flex: 1 1 12rem;
+  min-width: 0;
+  font-size: 1.25rem;
+  line-height: 1.3;
+  font-weight: 700;
+  color: var(--color-heading);
+  overflow-wrap: anywhere;
+}
+
+.project-card__summary {
+  color: var(--color-text-muted);
+  overflow-wrap: anywhere;
+}
+
+.project-card__meta {
+  display: grid;
+  gap: var(--space-2);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-border);
+}
+
+.project-card__row {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  gap: var(--space-3);
+  align-items: baseline;
+}
+
+.project-card__row dt {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.project-card__row dd {
+  min-width: 0;
+  color: var(--color-text);
+  overflow-wrap: anywhere;
+}
+
+.project-card__owner {
+  font-weight: 600;
+}
+
+.project-card__activity {
+  overflow-wrap: anywhere;
+}
+
+/* Progress block sits at the bottom so cards in a row align. */
+.project-card__progress {
+  margin-top: auto;
+  display: grid;
+  gap: var(--space-2);
+}
+
+.project-card__progress-label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Status badge ---------- */
+.status-badge {
+  --badge-fg: var(--status-unknown-fg);
+  --badge-bg: var(--status-unknown-bg);
+  --badge-accent: var(--status-unknown-accent);
+
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  max-width: 100%;
+  padding: 0.25em 0.75em;
+  border-radius: var(--radius-pill);
+  border: 1px solid color-mix(in srgb, var(--badge-accent) 45%, transparent);
+  background: var(--badge-bg);
+  color: var(--badge-fg);
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+/* Decorative dot; the text label carries the meaning. */
+.status-badge::before {
+  content: "";
+  flex: none;
+  width: 0.55em;
+  height: 0.55em;
+  border-radius: 50%;
+  background: var(--badge-accent);
+}
+
+.status-badge[data-status="on-track"] {
+  --badge-fg: var(--status-on-track-fg);
+  --badge-bg: var(--status-on-track-bg);
+  --badge-accent: var(--status-on-track-accent);
+}
+.status-badge[data-status="at-risk"] {
+  --badge-fg: var(--status-at-risk-fg);
+  --badge-bg: var(--status-at-risk-bg);
+  --badge-accent: var(--status-at-risk-accent);
+}
+.status-badge[data-status="blocked"] {
+  --badge-fg: var(--status-blocked-fg);
+  --badge-bg: var(--status-blocked-bg);
+  --badge-accent: var(--status-blocked-accent);
+}
+.status-badge[data-status="completed"] {
+  --badge-fg: var(--status-completed-fg);
+  --badge-bg: var(--status-completed-bg);
+  --badge-accent: var(--status-completed-accent);
+}
+.status-badge[data-status="unknown"] {
+  --badge-fg: var(--status-unknown-fg);
+  --badge-bg: var(--status-unknown-bg);
+  --badge-accent: var(--status-unknown-accent);
+  border-style: dashed;
+}
+
+/* ---------- Priority badge ----------
+   Outlined (not filled) so it is visually distinct from the status badge.
+   A shape glyph adds a non-colour cue; it is hidden from AT via the
+   alt-text form of `content` where supported. */
+.priority-badge {
+  --priority-color: var(--priority-unknown);
+
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  padding: 0.15em 0.65em;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--priority-color);
+  background: var(--color-surface);
+  color: var(--priority-color);
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+
+.priority-badge::before {
+  font-size: 0.75em;
+  line-height: 1;
+}
+
+.priority-badge[data-priority="high"] {
+  --priority-color: var(--priority-high);
+}
+.priority-badge[data-priority="high"]::before {
+  content: "\25B2"; /* ▲ */
+  content: "\25B2" / "";
+}
+
+.priority-badge[data-priority="medium"] {
+  --priority-color: var(--priority-medium);
+}
+.priority-badge[data-priority="medium"]::before {
+  content: "\25C6"; /* ◆ */
+  content: "\25C6" / "";
+}
+
+.priority-badge[data-priority="low"] {
+  --priority-color: var(--priority-low);
+}
+.priority-badge[data-priority="low"]::before {
+  content: "\25BC"; /* ▼ */
+  content: "\25BC" / "";
+}
+
+.priority-badge[data-priority="unknown"] {
+  --priority-color: var(--priority-unknown);
+  border-style: dashed;
+}
+
+/* ---------- Progress bar (cross-browser) ---------- */
+progress.progress-bar {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 0.625rem;
+  border: none;
+  border-radius: var(--radius-pill);
+  background-color: var(--progress-track);
+  color: var(--progress-color); /* legacy Edge/IE fill colour */
+  overflow: hidden;
+}
+
+progress.progress-bar::-webkit-progress-bar {
+  background-color: var(--progress-track);
+  border-radius: var(--radius-pill);
+}
+
+progress.progress-bar::-webkit-progress-value {
+  background-color: var(--progress-color);
+  border-radius: var(--radius-pill);
+  transition: width var(--transition);
+}
+
+progress.progress-bar::-moz-progress-bar {
+  background-color: var(--progress-color);
+  border-radius: var(--radius-pill);
+}
+
+/* ---------- Missing / fallback values ----------
+   Selectors are scoped per hook so they reliably beat the base rules:
+   `.project-card__row dd` (0,1,1) would otherwise override a bare
+   `[data-missing]` (0,1,0) and leave "Unassigned" / "No recent activity"
+   looking like real data. Generic fallback kept at zero specificity. */
+:where([data-missing="true"]) {
+  font-style: italic;
+  color: var(--color-text-muted);
+}
+
+.project-card__name[data-missing="true"],
+.project-card__row dd[data-missing="true"] {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--color-text-muted);
+}
+
+.project-card__name[data-missing="true"] {
+  font-weight: 600;
+}
+
+/* Badges keep their own colour tokens and weight (unknown variants are
+   already muted + dashed); italic adds the "fallback" cue only. */
+.status-badge[data-missing="true"],
+.priority-badge[data-missing="true"] {
+  font-style: italic;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 768px) {
+  .dashboard {
+    padding: var(--space-5) var(--space-4) var(--space-6);
+    gap: var(--space-4);
+  }
+}
+
+@media (max-width: 480px) {
+  .dashboard {
+    padding: var(--space-4) var(--space-3) var(--space-5);
+  }
+
+  .project-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+  }
+
+  .summary-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-2);
+  }
+
+  .dashboard__summary {
+    padding: var(--space-3);
+  }
+
+  .project-card {
+    padding: var(--space-4);
+  }
+
+  /* Stack dt above dd so long values get the full card width. */
+  .project-card__row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .status-badge {
+    white-space: normal;
+  }
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+
+  .project-card:hover {
+    transform: none;
+  }
+
+  /* Keep the loading cue without spinning. */
+  .dashboard__message[data-state="loading"]::before {
+    animation: none;
+    border-top-color: var(--color-brand);
+  }
+}
+
+/* ---------- Forced colours (Windows High Contrast) ---------- */
+@media (forced-colors: active) {
+  .status-badge,
+  .priority-badge,
+  .summary-stat,
+  .project-card {
+    border: 1px solid CanvasText;
+  }
+
+  progress.progress-bar {
+    border: 1px solid CanvasText;
+  }
+}
